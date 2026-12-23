@@ -1,342 +1,123 @@
-
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CryptoPoint | hadi m67</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f1e"><meta name="description" content="hadi m67 | اسکن بازار و تحلیل چندمنبعی ارزهای دیجیتال">
+<title>hadi m67 | CryptoPoint + Digital</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#071321;color:#eef5ff;font-family:Tahoma,Arial,sans-serif}
-header{background:#10243a;padding:18px;text-align:center;border-bottom:1px solid #29445f}
-header h1{margin:0;color:#40d6a5}
-header p{margin:8px 0 0;color:#b5c7d9}
-main{max-width:1100px;margin:auto;padding:14px}
-.panel{background:#10243a;border:1px solid #29445f;border-radius:13px;padding:14px;margin:12px 0}
-h2{font-size:18px;margin-top:0}
-input,select,button{padding:11px;border-radius:8px;border:1px solid #34516e;background:#091a2b;color:white;font:inherit}
-input{min-width:0;flex:1}
-button{background:#087f68;border:0;cursor:pointer}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
-.muted{color:#a9bdd1;font-size:12px;line-height:1.8}
-#coins{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
-.coin{background:#091a2b;border:1px solid #29445f;padding:12px;border-radius:9px;cursor:pointer}
-.coin:hover{border-color:#40d6a5}
-.coin b,.coin small{display:block;margin-bottom:6px}
-.coin small{color:#a9bdd1}
-#chartBox{height:270px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:9px;text-align:right;border-bottom:1px solid #29445f}
-.tablewrap{overflow-x:auto}
-.alertitem{padding:9px;margin:7px 0;background:#091a2b;border-radius:8px}
-.danger{background:#853d4c}
-.good{color:#40d6a5}
-</style>
-</head>
+:root{--bg:#080f1e;--panel:#111e34;--panel2:#0a1426;--line:#293b55;--txt:#edf4ff;--muted:#aab9cf;--green:#43d6bd;--red:#ff7777;--yellow:#ffd36b;--blue:#79aaff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#080f1e,#0c1729);color:var(--txt);font-family:Tahoma,Arial,sans-serif;font-size:14px}.wrap{max-width:1000px;margin:auto;padding:0 14px 35px}
+header{text-align:center;padding:30px 16px 24px;background:#111e34;border-bottom:1px solid var(--line)}header h1{font-size:30px;color:var(--green);margin:0 0 8px}header p{margin:0;color:var(--muted);line-height:1.9}.brandline{font-size:12px;color:#8da2bf;margin-top:8px}
+.hero{margin:18px 0;background:linear-gradient(135deg,#142944,#142035);border:1px solid #29415f;border-radius:18px;padding:17px}.hero h2{margin:0 0 8px;color:#fff;font-size:18px}.hero p{margin:0;color:#b5c5dc;line-height:2;font-size:12px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.nav a{color:var(--green);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}.card h2{color:var(--green);font-size:19px;margin:0 0 16px}.sectiontag{color:var(--muted);font-size:11px;margin:-8px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:#cbd7e8;margin:10px 0 7px;font-size:12px}input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #34465f;background:var(--panel2);color:white;font-size:14px;min-width:0}button{border:0;border-radius:12px;padding:13px;background:#078d7b;color:white;font-size:14px;font-weight:bold;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.btnrow{display:flex;gap:8px;margin-top:14px}.btnrow button{flex:1}.secondary{background:#1b2b43;border:1px solid var(--line);color:var(--txt)}
+.status{color:var(--muted);line-height:2;margin-top:12px;font-size:12px;min-height:22px}.error{color:var(--red)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:var(--panel2);padding:13px;border-radius:13px;min-width:0}.stat small{color:#9eafc6;font-size:10px;display:block}.stat strong{display:block;font-size:17px;margin-top:8px;overflow-wrap:anywhere;direction:ltr;text-align:right}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.metric{background:var(--panel2);border-radius:10px;padding:9px;min-width:0}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{display:block;margin-top:6px;font-size:12px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.cards{display:grid;gap:9px}.signal{background:#0d192b;border:1px solid var(--line);border-radius:14px;padding:13px}.signalhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.coinname{font-weight:bold;font-size:14px}.muted{color:var(--muted);font-size:11px;line-height:1.8}.tag{border-radius:20px;padding:5px 9px;font-size:10px;font-weight:bold;white-space:nowrap}.buy{background:#123d32;color:var(--green)}.sell{background:#421f2a;color:var(--red)}.wait{background:#3a3321;color:var(--yellow)}.coinresult{padding:11px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.8}.coinresult:hover{background:#1b2b43}.empty{text-align:center;color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:12px}.note{font-size:11px;color:var(--muted);line-height:2;margin-top:14px}.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted);font-size:10px;margin:3px}.positive{color:var(--green)}.negative{color:var(--red)}footer{text-align:center;color:#71839c;padding:22px;font-size:11px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cards{grid-template-columns:1fr 1fr}}@media(max-width:430px){header h1{font-size:25px}.card{padding:14px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:15px}.metrics{gap:5px}.metric{padding:7px}}
+.coinlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px;max-height:330px;overflow:auto}.coinpick{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:right;background:#0a1426;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--txt);cursor:pointer}.coinpick:hover{border-color:var(--green)}.coinpick small{display:block;color:var(--muted);font-size:10px}.coinpick b{font-size:12px}.coinpick span:last-child{direction:ltr;color:#9bc8ff;font-size:11px;white-space:nowrap}.chart-controls{display:flex;gap:8px;align-items:center}.scan-chart{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0a1426}.scan-chart svg{width:100%;height:170px;display:block;background:#101e32;border-radius:8px}.signal{cursor:pointer}.signal:focus{outline:2px solid var(--green)}
+@media(max-width:520px){.coinlist{grid-template-columns:1fr}}
+</style></head>
 <body>
-<header>
-<h1>CryptoPoint</h1>
-<p>تحلیل بازار ارز دیجیتال | سازنده: <b>hadi m67</b></p>
-</header>
+<header><h1>hadi m67</h1><p>پلتفرم یکپارچه اسکن بازار و تحلیل ارزهای دیجیتال</p><div class="brandline">CryptoPoint AI + Digital • سازنده: hadi m67 • ابزار بررسی بازار، نه معامله‌گر خودکار</div></header>
+<div class="wrap">
+<section class="hero"><h2>خوش آمدید به CryptoPoint</h2><p>نسخه یکپارچه CryptoPoint و Digital: جست‌وجوی گسترده ارزها، نمودار مستقل، اسکن چندارزی و تحلیل تکنیکال اختصاصی. داده‌ها از چند ارائه‌دهنده عمومی دریافت می‌شوند؛ در صورت خطای یک منبع، منبع بعدی امتحان می‌شود.</p></section>
+<nav class="nav"><a href="#digital">اسکن بازار Digital</a><a href="#cryptopoint">تحلیل CryptoPoint</a><a href="#risk">روش تحلیل و ریسک</a></nav>
+<section class="card" id="allcoins"><h2>🌐 جست‌وجوگر مستقل همه ارزها و نمودار</h2><div class="sectiontag">جستجو بر اساس نام فارسی، نام انگلیسی یا نماد؛ انتخاب هر ارز نمودار آن را باز می‌کند.</div>
+<input id="allCoinQuery" type="search" placeholder="مثلاً بیت‌کوین، Bitcoin، BTC یا Litecoin" autocomplete="off">
+<div class="status" id="allCoinStatus">در حال دریافت فهرست کامل ارزها…</div>
+<div id="allCoinResults" class="coinlist"><div class="empty">فهرست ارزها در حال بارگذاری است.</div></div>
+</div>
+<svg id="allCoinSvg" viewBox="0 0 900 240" preserveAspectRatio="none" style="width:100%;height:210px;background:linear-gradient(180deg,#142944,#0a1426);border-radius:10px"><path id="allCoinPath" d="" fill="none" stroke="#43d6bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="muted" id="allCoinRange"></div></div></section>
 
-<main>
-<section class="panel">
-<h2>جست‌وجوی ارزها</h2>
-<div class="row">
-<input id="search" placeholder="نام فارسی یا انگلیسی یا نماد ارز">
-<button onclick="searchCoins()">جست‌وجو</button>
-</div>
-<div class="row">
-<button onclick="loadTopCoins()">نمایش ارزهای برتر</button>
-</div>
-<div id="coins" class="muted">برای جست‌وجو نام ارز را وارد کن.</div>
-</section>
-
-<section class="panel">
-<h2>نمودار ارز انتخاب‌شده</h2>
-<div id="selected">ابتدا یک ارز انتخاب کن.</div>
-<div id="chartBox"><canvas id="chart"></canvas></div>
-<div id="chartInfo" class="muted"></div>
-</section>
-
-<section class="panel">
-<h2>اسکن خودکار فرصت‌های خرید و فروش</h2>
-<div class="row">
-<select id="timeframe" onchange="loadSignals()">
-<option value="5m">۵ دقیقه</option>
-<option value="15m">۱۵ دقیقه</option>
-<option value="30m">۳۰ دقیقه</option>
-<option value="1h" selected>۱ ساعت</option>
-</select>
-<button onclick="loadSignals()">به‌روزرسانی</button>
-</div>
-<div id="signalStatus" class="muted">در انتظار دریافت اطلاعات...</div>
-<div class="tablewrap">
-<table>
-<thead><tr>
-<th>ارز</th><th>صرافی</th><th>بازار</th>
-<th>سیگنال</th><th>ورود</th><th>حد ضرر</th><th>هدف ۱</th>
-</tr></thead>
-<tbody id="signalRows"></tbody>
-</table>
-</div>
-</section>
-
-<section class="panel">
-<h2>زنگ هشدار خرید و فروش</h2>
-<p class="muted">ابتدا یک ارز انتخاب کن، سپس قیمت موردنظر را وارد کن.</p>
-<div class="row">
-<input id="alertPrice" type="number" step="any" placeholder="قیمت هشدار به دلار">
-<select id="alertDirection">
-<option value="above">وقتی قیمت بالاتر رفت</option>
-<option value="below">وقتی قیمت پایین‌تر آمد</option>
-</select>
-<button onclick="addAlert()">ثبت هشدار</button>
-</div>
-<div class="row">
-<button onclick="enableNotifications()">فعال‌سازی اعلان گوشی</button>
-</div>
-<div id="alertStatus" class="muted"></div>
-<div id="alerts"></div>
-</section>
-
-<p class="muted">
-CryptoPoint فقط تحلیل و هشدار ارائه می‌کند و سفارش خرید یا فروش ثبت نمی‌کند.
-سیگنال‌ها قطعی نیستند و تضمین سود ندارند.
-</p>
+<section class="card" id="digital"><h2>🔎 بخش اول: اسکن بازار Digital</h2><div class="sectiontag">بررسی ارزهای پرتراکنش و رتبه‌بندی فرصت‌های احتمالی</div>
+<div class="grid"><div class="field"><label>نوع بازار</label><select id="scanMarket"><option value="spot">اسپات</option><option value="linear">اهرم‌دار (قرارداد خطی)</option></select></div><div class="field"><label>بازه اصلی اسکن</label><select id="scanTf"><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="60" selected>۱ ساعت</option></select></div><div class="field"><label>تعداد ارزها</label><select id="scanLimit"><option>10</option><option selected>20</option><option>40</option></select></div><div class="field"><label>حداقل امتیاز نمایش</label><select id="minScore"><option value="55">۵۵ از ۱۰۰</option><option value="65" selected>۶۵ از ۱۰۰</option><option value="75">۷۵ از ۱۰۰</option></select></div></div>
+<div class="btnrow"><button id="scanBtn">شروع اسکن بازار</button><button class="secondary" id="scanRefresh">به‌روزرسانی</button></div><div class="status" id="scanStatus">برای شروع، اسکن بازار را اجرا کنید.</div>
+<div class="stats"><div class="stat"><small>ارزهای تحلیل‌شده</small><strong id="scanCount">—</strong></div><div class="stat"><small>خرید / لانگ</small><strong id="scanBuys" class="positive">—</strong></div><div class="stat"><small>فروش / شورت</small><strong id="scanSells" class="negative">—</strong></div></div>
+<div class="muted" id="scanSources">منبع داده: هنوز انتخاب نشده</div><div class="cards" id="scanResults"><div class="empty">هنوز اسکن انجام نشده است.</div></div><div id="scanChartDrawer" class="scan-chart" hidden><div class="signalhead"><b id="scanChartTitle">نمودار ارز</b><button type="button" class="secondary" id="closeScanChart" style="width:auto;padding:7px 12px">بستن</button></div><div class="status" id="scanChartStatus">برای مشاهده نمودار روی یک ارز بزن.</div><svg viewBox="0 0 900 190" preserveAspectRatio="none"><path id="scanChartPath" d="" fill="none" stroke="#43d6bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><div class="signalhead"><b style="color:var(--green)">🔔 هشدارهای خرید و لانگ</b><button class="secondary" id="notifyEnable" type="button">فعال‌کردن اعلان گوشی</button></div><div class="status" id="notifyStatus">پس از اسکن، سیگنال‌های خرید و لانگ معتبر اینجا نمایش داده می‌شوند.</div><div id="buyAlerts" class="cards"><div class="empty">هنوز هشداری ثبت نشده است.</div></div></div></section>
+<section class="card" id="cryptopoint"><h2>📊 بخش دوم: تحلیل اختصاصی CryptoPoint</h2><div class="sectiontag">جستجوی فارسی و انگلیسی، قیمت، شاخص‌ها و محدوده‌های احتمالی ورود و خروج</div>
+<label>جستجوی نام یا نماد ارز</label><input id="search" placeholder="مثلاً بیت‌کوین، Bitcoin یا BTC" autocomplete="off"><div id="searchResults"></div>
+<div class="grid"><div class="field"><label>ارز انتخاب‌شده</label><select id="coin"><option value="bitcoin" data-symbol="BTC">بیت‌کوین — Bitcoin (BTC)</option><option value="ethereum" data-symbol="ETH
+                                                                                                                                                              ">اتریوم — Ethereum (ETH)</option><option value="litecoin" data-symbol="LTC">لایت‌کوین — Litecoin (LTC)</option><option value="solana" data-symbol="SOL">سولانا — Solana (SOL)</option><option value="ripple" data-symbol="XRP">ریپل — XRP</option><option value="binancecoin" data-symbol="BNB">بایننس کوین — BNB</option><option value="dogecoin" data-symbol="DOGE">دوج‌کوین — Dogecoin (DOGE)</option><option value="cardano" data-symbol="ADA">کاردانو — Cardano (ADA)</option><option value="chainlink" data-symbol="LINK">چین‌لینک — Chainlink (LINK)</option><option value="avalanche-2" data-symbol="AVAX">آوالانچ — Avalanche (AVAX)</option><option value="polkadot" data-symbol="DOT">پولکادات — Polkadot (DOT)</option><option value="tron" data-symbol="TRX">ترون — TRON (TRX)</option></select></div><div class="field"><label>نوع معامله</label><select id="mode"><option value="spot">اسپات</option><option value="leveraged">اهرم‌دار</option></select></div><div class="field"><label>بازه تحلیل</label><select id="period"><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="60" selected>۱ ساعت</option></select></div><div class="field"><label>اهرم برای محاسبه ریسک</label><select id="lev"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select></div></div>
+<div class="btnrow"><button id="analyzeBtn">شروع تحلیل بازار</button><button class="secondary" id="priceBtn">به‌روزرسانی قیمت</button></div><div class="status" id="status">برای شروع، ارز موردنظر را انتخاب کنید.</div>
+<h3 style="font-size:15px;color:var(--green);margin:18px 0 10px">قیمت لحظه‌ای</h3><div class="stats"><div class="stat"><small>نماد</small><strong id="symbol">BTC</strong></div><div class="stat"><small>قیمت دلار</small><strong id="price">—</strong></div><div class="stat"><small>تغییر ۲۴ ساعته</small><strong id="change">—</strong></div></div>
+<h3 style="font-size:15px;color:var(--green);margin:18px 0 10px">نتیجه تحلیل تکنیکال</h3><div class="grid"><div class="stat"><small>وضعیت بازار</small><strong id="signal">—</strong></div><div class="stat"><small>امتیاز شرایط</small><strong id="score">—</strong></div><div class="stat"><small>RSI</small><strong id="rsi">—</strong></div><div class="stat"><small>MACD</small><strong id="macd">—</strong></div><div class="stat"><small>EMA 20 / 50 / 200</small><strong id="emas">—</strong></div><div class="stat"><small>حجم نسبت به میانگین</small><strong id="volratio">—</strong></div><div class="stat"><small>ورود احتمالی</small><strong id="entry">—</strong></div><div class="stat"><small>حد ضرر</small><strong id="sl">—</strong></div><div class="stat"><small>هدف اول</small><strong id="tp1">—</strong></div><div class="stat"><small>هدف دوم</small><strong id="tp2">—</strong></div><div class="stat"><small>حمایت نزدیک</small><strong id="support">—</strong></div><div class="stat"><small>مقاومت نزدیک</small><strong id="resistance">—</strong></div></div><p id="explain" class="note"></p><div class="muted" id="analysisSources"></div></section>
+<section class="card" id="risk"><h2>🛡️ روش تحلیل و مدیریت ریسک</h2><p class="note">تحلیل با EMA 20/50/200، RSI با روش هموارسازی استاندارد، MACD، ATR، حجم معاملات و محدوده‌های حمایت/مقاومت انجام می‌شود. در صورت وجود داده کافی، روند بازه انتخابی با بازه بالاتر نیز مقایسه می‌شود. امتیاز، احتمال موفقیت واقعی یا درصد تضمین‌شده نیست؛ فقط میزان هم‌جهتی شاخص‌ها را نشان می‌دهد.</p><p class="note">منابع پشتیبان: Binance، Bybit، OKX و CoinGecko. در صورت خطا یا محدودیت یک منبع، برنامه تلاش می‌کند از منبع جایگزین استفاده کند. اختلاف قیمت و محدودیت منطقه‌ای یا تعداد درخواست‌ها ممکن است باعث اختلال شود.</p><p class="note">در معاملات اهرمی، حد ضرر ضروری است. اهرم، سود و زیان را چند برابر می‌کند و ممکن است باعث از دست رفتن کل وجه تضمین شود. این ابزار فقط تحلیل و نمایش سیگنال است و هیچ سفارشی در صرافی ثبت نمی‌کند.</p></section>
+<footer>ساخته‌شده توسط <b>hadi m67</b> · CryptoPoint + Digital</footer>
 </main>
-
 <script>
-const API="https://api.coingecko.com/api/v3";
+ ko. در دسترس بودن هر منبع به شبکه، محدودیت جغرافیایی، محدودیت تعداد درخواست و وضعیت سرویس بستگی دارد. اگر منبع جایگزین داده هم‌زمان و هم‌نوع ندهد، داده‌ها با هم مخلوط نمی‌شوند.</p><p class="note">در معاملات اهرمی، زیان نیز با اهرم بزرگ‌تر می‌شود و امکان لیکویید شدن وجود دارد. این سایت سفارش ثبت نمی‌کند و سیگنال آن توصیه مالی یا تضمین سود نیست.</p></section>
+<footer>hadi m67 © 2026 | CryptoPoint AI + Digital</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);let busyScan=false,busyAnalyze=false,searchTimer=null;
+const coinNames={bitcoin:{fa:'بیت‌کوین',en:'Bitcoin',s:'BTC'},ethereum:{fa:'اتریوم',en:'Ethereum',s:'ETH'},litecoin:{fa:'لایت‌کوین',en:'Litecoin',s:'LTC'},solana:{fa:'سولانا',en:'Solana',s:'SOL'},ripple:{fa:'ریپل',en:'XRP',s:'XRP'},binancecoin:{fa:'بایننس کوین',en:'BNB',s:'BNB'},dogecoin:{fa:'دوج‌کوین',en:'Dogecoin',s:'DOGE'},cardano:{fa:'کاردانو',en:'Cardano',s:'ADA'},chainlink:{fa:'چین‌لینک',en:'Chainlink',s:'LINK'},'avalanche-2':{fa:'آوالانچ',en:'Avalanche',s:'AVAX'},polkadot:{fa:'پولکادات',en:'Polkadot',s:'DOT'},tron:{fa:'ترون',en:'TRON',s:'TRX'},tether:{fa:'تتر',en:'Tether',s:'USDT'},'shiba-inu':{fa:'شیبا اینو',en:'Shiba Inu',s:'SHIB'}};
+const faSymbols={BTC:'بیت‌کوین',ETH:'اتریوم',USDT:'تتر',BNB:'بایننس کوین',SOL:'سولانا',XRP:'ریپل',DOGE:'دوج‌کوین',ADA:'کاردانو',LTC:'لایت‌کوین',TRX:'ترون',TON:'تون',DOT:'پولکادات',LINK:'چین‌لینک',AVAX:'آوالانچ',SHIB:'شیبا اینو',BCH:'بیت‌کوین کش',XLM:'استلار',SUI:'سویی',NEAR:'نیر',UNI:'یونی‌سواپ',ETC:'اتریوم کلاسیک',ATOM:'کازماس',APT:'اپتوس',ARB:'آربیتروم',OP:'آپتیمیسم',FIL:'فایل‌کوین',ICP:'اینترنت کامپیوتر',INJ:'اینجکتیو',AAVE:'آوه',PEPE:'پپه',WIF:'ویف'};
+const faName=sym=>faSymbols[String(sym||'').toUpperCase()]||'نام فارسی ثبت‌نشده';
+const fmt=n=>n==null||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('en-US',{maximumFractionDigits:8});
+const tfMap={'5':{bin:'5',by:'5',ok:'5m'},'15':{bin:'15',by:'15',ok:'15m'},'30':{bin:'30',by:'30',ok:'30m'},'60':{bin:'60',by:'60',ok:'1H'}};
+async function fetchJSON(url,timeout=9000){let last;for(let attempt=0;attempt<2;attempt++){const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){last=e;if(attempt===0)await new Promise(r=>setTimeout(r,450))}finally{clearTimeout(t)}}throw last||Error('API unavailable')}
+async function firstSuccess(tasks){let errors=[];for(const task of tasks){try{const v=await task();if(v!==null&&v!==undefined)return v}catch(e){errors.push(e.message||'خطا')} }throw Error(errors.join(' | ')||'همه منابع ناموفق بودند')}
+function symSelected(){const o=$('coin').selectedOptions[0];return o?.dataset.symbol||coinNames[$('coin').value]?.s||'BTC'}
+function coinLabel(id,symbol){const n=coinNames[id];return n?`${n.fa} — ${n.en} (${symbol||n.s})`:`${symbol||''} (${id})`}
+async function getCoinMarket(id){return firstSuccess([
+ async()=>{const d=await fetchJSON('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids='+encodeURIComponent(id)+'&price_change_percentage=24h');if(!d.length)throw Error('CoinGecko coin missing');return {price:d[0].current_price,change:d[0].price_change_percentage_24h,volume:d[0].total_volume,symbol:d[0].symbol.toUpperCase(),source:'CoinGecko'}},
+ async()=>{const s=(coinNames[id]?.s||'BTC')+'USDT';const j=await fetchJSON('https://api.binance.com/api/v3/ticker/24hr?symbol='+s);return {price:+j.lastPrice,change:+j.priceChangePercent,volume:+j.quot
+                                                                                                                                            eVolume,symbol:s.replace('USDT',''),source:'Binance'}},
+ async()=>{const s=(coinNames[id]?.s||'BTC')+'USDT';const j=await fetchJSON('https://api.bybit.com/v5/market/tickers?category=spot&symbol='+s);if(j.retCode!==0||!j.result.list.length)throw Error('Bybit unavailable');const x=j.result.list[0];return {price:+x.lastPrice,change:+x.price24hPcnt*100,volume:+x.turnover24h,symbol:s.replace('USDT',''),source:'Bybit'}}
+])}
+async function getCandles(symbol,tf,limit=240,category='spot'){const m=tfMap[String(tf)]||tfMap['60'];return firstSuccess([
+ async()=>{const interval=m.bin;const j=await fetchJSON(`https://api.binance.com/api/v3/klines?symbol=${symbol}USDT&interval=${interval}&limit=${limit}`);return {rows:j.map(x=>({time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]})),source:'Binance'}},
+ async()=>{const j=await fetchJSON(`https://api.bybit.com/v5/market/kline?category=${category==='linear'?'linear':'spot'}&symbol=${symbol}USDT&interval=${m.by}&limit=${limit}`);if(j.retCode!==0||!j.result.list?.length)throw Error('Bybit candle unavailable');return {rows:j.result.list.slice().reverse().map(x=>({time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]})),source:'Bybit'}},
+ async()=>{const j=await fetchJSON(`https://www.okx.com/api/v5/market/candles?instId=${symbol}-USDT&bar=${m.ok}&limit=${Math.min(limit,300)}`);if(j.code!=='0'||!j.data?.length)throw Error('OKX candle unavailable');return {rows:j.data.slice().reverse().map(x=>({time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5]})),source:'OKX'}}
+])}
+async function getTickers(category='spot',limit=30){return firstSuccess([
+ async()=>{const j=await fetchJSON('https://api.binance.com/api/v3/ticker/24hr');return j.filter(x=>x.symbol.endsWith('USDT')&&!x.symbol.includes('UP')&&!x.symbol.includes('DOWN')).sort((a,b)=>+b.quoteVolume- +a.quoteVolume).slice(0,limit).map(x=>({symbol:x.symbol.replace('USDT',''),price:+x.lastPrice,change:+x.priceChangePercent,volume:+x.quoteVolume,source:'Binance'}))},
+ async()=>{const j=await fetchJSON(`https://api.bybit.com/v5/market/tickers?category=${category==='linear'?'linear':'spot'}`);if(j.retCode!==0)throw Error('Bybit tickers error');return j.result.list.filter(x=>x.symbol.endsWith('USDT')&&+x.turnover24h>0).sort((a,b)=>+b.turnover24h- +a.turnover24h).slice(0,limit).map(x=>({symbol:x.symbol.replace('USDT',''),price:+x.lastPrice,change:+x.price24hPcnt*100,volume:+x.turnover24h,source:'Bybit'}))},
+ async()=>{const j=await fetchJSON('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=volume_desc&per_page='+Math.min(limit,100)+'&page=1');return j.map(x=>({symbol:x.symbol.toUpperCase(),price:x.current_price,change:x.price_change_percentage_24h,volume:x.total_volume,source:'CoinGecko'})).filter(x=>x.symbol&&x.price)}
+])}
+function ema(a,p){if(a.length<p)return null;const k=2/(p+1);let v=a.slice(0,p).reduce((s,x)=>s+x,0)/p;for(let i=p;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(a,p=14){if(a.length<p+1)return null;let gain=0,loss=0;for(let i=1;i<=p;i++){const d=a[i]-a[i-1];if(d>0)gain+=d;else loss-=d}let ag=gain/p,al=loss/p;for(let i=p+1;i<a.length;i++){const d=a[i]-a[i-1];ag=(ag*(p-1)+Math.max(d,0))/p;al=(al*(p-1)+Math.max(-d,0))/p}return al===0?100:100-100/(1+ag/al)}
+function indicators(rows){const c=rows.map(x=>x.close),e20=ema(c,20),e50=ema(c,50),e200=ema(c,200),rv=rsi(c);const macd=(ema(c,12)||0)-(ema(c,26)||0);const prev=(ema(c.slice(0,-1),12)||0)-(ema(c.slice(0,-1),26)||0);const trs=[];f
+                          or(let i=1;i<rows.length;i++){const x=rows[i],p=rows[i-1];trs.push(Math.max(x.high-x.low,Math.abs(x.high-p.close),Math.abs(x.low-p.close)))}let atr=trs.slice(-14).reduce((s,x)=>s+x,0)/Math.min(14,trs.length);const vols=rows.slice(-21,-1).map(x=>x.volume),avg=vols.reduce((s,x)=>s+x,0)/(vols.length||1),vr=avg?rows.at(-1).volume/avg:1;const recent=rows.slice(-30),support=Math.min(...recent.map(x=>x.low)),resistance=Math.max(...recent.map(x=>x.high));return {price:c.at(-1),e20,e50,e200,rv,macd,macdUp:macd>prev,atr,vr,support,resistance}}
+function scoreSignal(ind){let bull=0,bear=0,why=[];if(ind.e20>ind.e50){bull+=20;why.push('EMA20 بالاتر از EMA50')}else{bear+=20;why.push('EMA20 پایین‌تر از EMA50')}if(ind.e50>ind.e200){bull+=18;why.push('EMA50 بالاتر از EMA200')}else{bear+=18;why.push('EMA50 پایین‌تر از EMA200')}if(ind.price>ind.e200){bull+=12;why.push('قیمت بالاتر از EMA200')}else{bear+=12;why.push('قیمت پایین‌تر از EMA200')}if(ind.macd>0&&ind.macdUp){bull+=16;why.push('MACD مثبت و رو به تقویت')}else if(ind.macd<0&&!ind.macdUp){bear+=16;why.push('MACD منفی و رو به تضعیف')}if(ind.rv>=52&&ind.rv<=67){bull+=12;why.push('RSI در محدوده صعودی سالم')}else if(ind.rv>=33&&ind.rv<=48){bear+=12;why.push('RSI در محدوده نزولی سالم')}else if(ind.rv>72){bull-=8;why.push('RSI داغ؛ ریسک اصلاح')}else if(ind.rv<28){bear-=8;why.push('RSI اشباع فروش؛ احتمال برگشت')}if(ind.vr>=1.25){if(bull>bear)bull+=10;else if(bear>bull)bear+=10;why.push('حجم معاملات بالاتر از میانگین')}if(ind.price>ind.support&&ind.price<ind.resistance){if(ind.price-ind.support<ind.resistance-ind.price)bull+=5;else bear+=5}return {bull,bear,score:Math.max(0,Math.min(100,Math.max(bull,bear))),why}}
+function plan(ind,dir){const d=Math.max(ind.atr*1.6,ind.price*.004);if(dir==='LONG')return {entry:ind.price,sl:Math.min(ind.price-d,ind.support-ind.atr*.15),tp1:ind.price+d*1.5,tp2:ind.price+d*2.3};if(dir==='SHORT')return {entry:ind.price,sl:Math.max(ind.price+d,ind.resistance+ind.atr*.15),tp1:ind.price-d*1.5,tp2:ind.price-d*2.3};return {entry:ind.price,sl:ind.price,tp1:ind.price,tp2:ind.price}}
+async function searchCoins(q){const box=$('searchResults');box.textContent='در حال جستجو...';try{const data=await fetchJSON('https://api.coingecko.com/api/v3/search?query='+encodeURIComponent(q));box.innerHTML='';data.coins.slice(0,12).forEach(c=>{const d=document.createElement('div');d.className='coinresult';const local=Object.values(coinNames).find(n=>n.s===c.symbol.toUpperCase());d.textContent=(local?local.fa+' — ':'')+c.name+' ('+c.symbol.toUpperCase()+')';d.onclick=()=>{let id=c.id;let op=[...$('coin').options].find(o=>o.value===id);if(!op){op=document.createElement('option');op.value=id;op.dataset.symbol=c.symbol.toUpperCase();op.textContent=d.textContent;$('coin').appendChild(op)}$('coin').value=id;$('search').value=d.textContent;box.innerHTML='';$('symbol').textContent=c.symbol.toUpperCase()};box.appendChild(d)});if(!data.coins.length)box.textContent='ارزی پیدا نشد.'}catch(e){box.textContent='جستجوی آنلاین در دسترس نیست؛ از فهرست ارزهای موجود انتخاب کنید.'}}
+$('search').addEventListener('input',()=>{clearTimeout(searchTimer);const q=$('search').value.trim();if(q.length<2){$('searchResults').innerHTML='';return}searchTimer=setTimeout(()=>searchCoins(q),550)});
+async function loadPrice(){const id=$('coin').value;const d=await getCoinMarket(id);$('symbol').textContent=d.symbol;$('price').textContent='$'+fmt(d.price);$('change').textContent=fmt(d.change)+'٪';$('change').className=d.change>=0?'positive':
+ 'negative';return d}
+$('priceBtn').onclick=async()=>{try{$('status').textContent='در حال دریافت قیمت از منابع جایگزین...';const d=await loadPrice();$('status').textContent='قیمت دریافت شد؛ منبع: '+d.source}catch(e){$('status').textContent='خطا: '+e.message}};
+$('analyzeBtn').onclick=async()=>{if(busyAnalyze)return;busyAnalyze=true;$('analyzeBtn').disabled=true;$('status').textContent='در حال دریافت قیمت و کندل...';try{const market=await loadPrice(),symbol=market.symbol,tf=$('period').value;const base=await getCandles(symbol,tf,240,$('mode').value==='leveraged'?'linear':'spot');if(base.rows.length<205)throw Error('برای EMA200 داده کافی دریافت نشد.');const ind=indicators(base.rows),s=scoreSignal(ind);let higher=null,higherSource='';if(tf!=='60'){try{const h=await getCandles(symbol,'60',220,$('mode').value==='leveraged'?'linear':'spot');higher=indicators(h.rows);higherSource=h.source}catch(e){}}let dir='WAIT';if(s.bull-s.bear>=18&&ind.rv<70&&(!higher||higher.e20>higher.e50))dir=$('mode').value==='spot'?'BUY':'LONG';else if(s.bear-s.bull>=18&&ind.rv>30&&$('mode').value==='leveraged'&&(!higher||higher.e20<higher.e50))dir='SHORT';const p=plan(ind,dir);$('signal').textContent=({BUY:'خرید احتمالی',LONG:'لانگ احتمالی',SHORT:'شورت احتمالی',WAIT:'انتظار'})[dir];$('signal').className=dir==='BUY'||dir==='LONG'?'positive':dir==='SHORT'?'negative':'yellow';$('score').textContent=s.score+'/100';$('rsi').textContent=ind.rv.toFixed(2);$('macd').textContent=ind.macd.toPrecision(5);$('emas').textContent=fmt(ind.e20)+' / '+fmt(ind.e50)+' / '+fmt(ind.e200);$('volratio').textContent=ind.vr.toFixed(2)+'x';$('entry').textContent='$'+fmt(p.entry);$('sl').textContent='$'+fmt(p.sl);$('tp1').textContent='$'+fmt(p.tp1);$('tp2').textContent='$'+fmt(p.tp2);$('support').textContent='$'+fmt(ind.support);$('resistance').textContent='$'+fmt(ind.resistance);$('explain').textContent='دلایل: '+s.why.join('، ')+'. '+(higher?(higher.e20>higher.e50?'روند یک‌ساعته نیز صعودی است.':'روند یک‌ساعته نزولی است.'):'تأیید بازه بالاتر دریافت نشد؛ نتیجه با احتیاط بیشتری بررسی شود.')+' ورود فعلی صرفاً قیمت مرجع لحظه تحلیل است و بهتر است با پولبک/تأیید کندل بررسی شود. اهرم انتخابی: '+$('lev').value+'x.';$('analysisSources').textContent='قیمت: '+market.source+' | کندل: '+base.source+(higher?' | تأیید ۱ساعته: '+higherSource:'');$('status').textContent='تحلیل تکمیل شد: '+new Date().toLocaleTimeString('fa-IR')}catch(e){$('status').textContent='تحلیل کامل نشد: '+e.message+'؛ سیگنال قبلی را معتبر فرض نکنید.'}finally{busyAnalyze=false;$('analyzeBtn').disabled=false}};
+async function runScan(){if(busyScan)return;busyScan=true;$('scanBtn').disabled=true;$('scanStatus').textContent='در حال دریافت فهرست بازار...';try{const cat=$('scanMarket').value,tf=$('scanTf').value,limit=Number($('scanLimit').value),tickers=await getTickers(cat,limit);let out=[],sources=new Set();for(let i=0;i<tickers.length;i++){const t=tickers[i];$('scanStatus').textContent=`در حال تحلیل ${i+1} از ${tickers.length}: ${t.symbol}`;try{const data=await getCandles(t.symbol,tf,220,cat),ind=indicators(data.rows);if(!ind.e200||!ind.rv)continue;const s=scoreSignal(ind);let side='WAIT';if(s.bull-s.bear>=28&&ind.rv<68)side=cat==='spot'?'BUY':'LONG';else if(s.bear-s.bull>=28&&ind.rv>32)side=cat==='spot'?'SELL':'SHORT';const p=plan(ind,(side==='BUY'||side==='LONG')?'LONG':(side==='SELL'||side==='SHORT')?'SHORT':'WAIT');out.push({symbol:t.symbol,price:ind.price,change:t.change,side,score:s.score,entry:p.entry,sl:p.sl,tp1:p.tp1,tp2:p.tp2,rv:i
+        nd.rv,vr:ind.vr,source:data.source,why:s.why});sources.add(t.source);sources.add(data.source)}catch(e){}}
+const min=Number($('minScore').value);out=out.filter(x=>x.score>=min).sort((a,b)=>b.score-a.score);$('scanCount').textContent=out.length;$('scanBuys').textContent=out.filter(x=>x.side==='BUY'||x.side==='LONG').length;$('scanSells').textContent=out.filter(x=>x.side==='SHORT'||x.side==='SELL').length;$('scanSources').textContent='منابع استفاده‌شده: '+[...sources].join('، ');$('scanResults').innerHTML=out.length?out.map(x=>{const cls=x.side==='BUY'||x.side==='LONG'?'buy':x.side==='SHORT'||x.side==='SELL'?'sell':'wait',label=({BUY:'خرید احتمالی',SELL:'فروش / خروج احتمالی',LONG:'لانگ احتمالی',SHORT:'شورت احتمالی',WAIT:'انتظار'})[x.side];return `<article class="signal" role="button" tabindex="0" data-scan-symbol="${escapeHTML(x.symbol)}"><div class="signalhead"><div><div class="coinname">${faName(x.symbol)} — ${x.symbol} <span class="muted">/ USDT</span></div><div class="muted">تغییر ۲۴ساعته: ${fmt(x.change)}٪ • RSI: ${x.rv.toFixed(1)}</div></div><span class="tag ${cls}">${label}</span></div><div class="metrics"><div class="metric"><small>قیمت / ورود مرجع</small><b>${fmt(x.price)}</b></div><div class="metric"><small>هدف اول</small><b class="positive">${fmt(x.tp1)}</b></div><div class="metric"><small>حد ضرر</small><b class="negative">${fmt(x.sl)}</b></div></div><div class="muted" style="margin-top:8px">امتیاز هم‌جهتی: ${x.score}/100 • حجم: ${x.vr.toFixed(2)}x • منبع کندل: ${x.source}</div></article>`}).join(''):'<div class="empty">سیگنال واجد شرایط پیدا نشد. این نتیجه بهتر از نمایش سیگنال ضعیف است.</div>';document.querySelectorAll('[data-scan-symbol]').forEach(el=>{const open=()=>openScanChart(el.dataset.scanSymbol);el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});updateBuyAlerts(out);$('scanStatus').textContent='اسکن تمام شد: '+new Date().toLocaleTimeString('fa-IR')+'؛ این فهرست توصیه قطعی معامله نیست.'}catch(e){$('scanStatus').textContent='خطا در دریافت فهرست بازار: '+e.message}finally{busyScan=false;$('scanBtn').disabled=false}}
+async function openScanChart(symbol){const box=$('scanChartDrawer');box.hidden=false;$('scanChartTitle').textContent=faName(symbol)+' — '+symbol+' / USDT';$('scanChartStatus').textContent='در حال دریافت نمودار از منابع جایگزین...';$('scanChartPath').setAttribute('d','');try{const data=await getCandles(symbol,$('scanTf').value,100,$('scanMarket').value);const vals=data.rows.map(x=>x.close).filter(Number.isFinite);if(vals.length<2)throw Error('داده کافی نیست');const lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1;const path=vals.map((v,i)=>`${(10+i/(vals.length-1)*880).toFixed(1)},${(175-(v-lo)/span*160).toFixed(1)}`).join(' L ');$('scanChartPath').setAttribute('d','M '+path);$('scanChartStatus').textContent='منبع: '+data.source+' · آخرین قیمت کندل: $'+fmt(vals.at(-1));}catch(e){$('scanChartStatus').textContent='نمودار در دسترس نیست: '+e.message;}}
+$('closeScanChart').onclick=()=>{$('scanChartDrawer').hidden=true};
+$('scanBtn').onclick=runScan;$('scanRefresh').onclick=runScan;
 
-const faNames={
-bitcoin:"بیت‌کوین",ethereum:"اتریوم",tether:"تتر",
-binancecoin:"بایننس کوین",solana:"سولانا",ripple:"ریپل",
-dogecoin:"دوج‌کوین",cardano:"کاردانو",litecoin:"لایت‌کوین",
-tron:"ترون",toncoin:"تون",polkadot:"پولکادات",
-chainlink:"چین‌لینک","avalanche-2":"آوالانچ",
-"shiba-inu":"شیبا اینو",stellar:"استلار",sui:"سویی",
-near:"نیر",uniswap:"یونی‌سواپ",pepe:"پپه",
-arbitrum:"آربیتروم",optimism:"آپتیمیزم",aptos:"آپتوس",
-"bitcoin-cash":"بیت‌کوین کش",cosmos:"کازماس",
-filecoin:"فایل‌کوین",aave:"آوه",render:"رندر",
-"ethereum-classic":"اتریوم کلاسیک"
-};
-
-let selectedCoin=null;
-let chartObject=null;
-let alerts=JSON.parse(localStorage.getItem("cp_alerts")||"[]");
-
-function faName(c){
- return faNames[c.id]||"نام فارسی ثبت نشده";
-}
-
-async function searchCoins(){
- const q=document.getElementById("search").value.trim();
- const box=document.getElementById("coins");
- if(!q){box.textContent="نام ارز را وارد کن.";return;}
- box.textContent="در حال جست‌وجو...";
- try{
-  const r=await fetch(API+"/search?query="+encodeURIComponent(q));
-  if(!r.ok)throw Error();
-  const data=await r.json();
-  const found=(data.coins||[]).slice(0,30);
-  if(!found.length){box.textContent="ارزی پیدا نشد.";return;}
-  const ids=found.map(x=>x.id).join(",");
-  const pr=await fetch(API+"/coins/markets?vs_currency=usd&ids="+encodeURIComponent(ids));
-  const prices=pr.ok?await pr.json():[];
-  const merged=found.map(c=>({...c,...(prices.find(p=>p.id===c.id)||{})}));
-  showCoins(merged);
- }catch(e){
-  box.textContent="خطا در دریافت اطلاعات. ممکن است API محدودیت موقت داشته باشد.";
- }
-}
-
-async function loadTopCoins(){
- const box=document.getElementById("coins");
- box.textContent="در حال دریافت ارزهای برتر...";
- try{
-  const r=await fetch(API+"/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1");
-  if(!r.ok)throw Error();
-  showCoins(await r.json());
- }catch(e){box.textContent="دریافت اطلاعات ناموفق بود.";}
-}
-
-function showCoins(list){
- const box=document.getElementById("coins");
- box.innerHTML="";
- list.forEach(c=>{
-  const el=document.createElement("div");
-  el.className="coin";
-  const price=Number(c.current_price||0);
-  el.innerHTML="<b>"+faName(c)+" | "+(c.name||c.symbol)+"</b>"+
-   "<small>"+String(c.symbol||"").toUpperCase()+"</small>"+
-   "<small>$"+price.toLocaleString("en-US")+"</small>";
-  el.onclick=()=>selectCoin(c);
-  box.appendChild(el);
- });
-}
-
-async function selectCoin(c){
- selectedCoin=c;
- document.getElementById("selected").textContent=
-  faName(c)+" | "+c.name+" ("+String(c.symbol).toUpperCase()+")";
- document.getElementById("chartInfo").textContent="در حال دریافت نمودار...";
- try{
-  const r=await fetch(API+"/coins/"+c.id+"/market_chart?vs_currency=usd&days=1");
-  if(!r.ok)throw Error();
-  const data=await r.json();
-  drawChart(data.prices||[]);
-  document.getElementById("chartInfo").textContent="نمودار ۲۴ ساعت اخیر · دلار آمریکا";
- }catch(e){
-  document.getElementById("chartInfo").textContent="نمودار فعلاً در دسترس نیست.";
- }
-}
-
-function drawChart(points){
- const ctx=document.getElementById("chart").getContext("2d");
- if(chartObject)chartObject.destroy();
- chartObject=new Chart(ctx,{
-  type:"line",
-  data:{
-   labels:points.map(p=>new Date(p[0]).toLocaleTimeString("fa-IR")),
-   datasets:[{
-    label:"قیمت به دلار",
-    data:points.map(p=>p[1]),
-    borderColor:"#40d6a5",
-    backgroundColor:"rgba(64,214,165,.10)",
-    borderWidth:2,
-    pointRadius:0,
-    fill:true,
-    tension:.2
-   }]
-  },
-  options:{
-   responsive:true,maintainAspectRatio:false,
-   plugins:{legend:{labels:{color:"#fff"}}},
-   scales:{
-    x:{ticks:{color:"#a9bdd1",maxTicksLimit:6}},
-    y:{ticks:{color:"#a9bdd1"}}
-   }
-  }
- });
-}
-
-async function loadSignals(){
- const status=document.getElementById("signalStatus");
- const body=document.getElementById("signalRows");
- status.textContent="در حال دریافت سیگنال‌ها...";
- body.innerHTML="";
- try{
-  const r=await fetch("./signals.json?time="+Date.now());
-  if(!r.ok)throw Error();
-  const data=await r.json();
-  const tf=document.getElementById("timeframe").value;
-  const section=data.timeframes?.[tf];
-  if(!section)throw Error();
-  status.textContent="آخرین به‌روزرسانی: "+(data.updated_at||"هنوز اجرا نشده")+
-   " | صرافی‌ها: "+((data.exchanges||[]).join(", ")||"در انتظار اسکن");
-  section.signals.slice(0,100).forEach(s=>{
-   const tr=document.createElement("tr");
-   [s.symbol,s.exchange,s.market,s.signal,s.entry,s.stop_loss,s.take_profit_1].forEach(v=>{
-    const td=document.createElement("td");
-    td.textContent=v??"-";
-    tr.appendChild(td);
-   });
-   body.appendChild(tr);
-  });
-  if(!section.signals.length)status.textContent+=" | هنوز سیگنالی تولید نشده است.";
- }catch(e){
-  status.textContent="فایل سیگنال آماده نیست. از GitHub Actions اولین اسکن را اجرا کن.";
- }
-}
-
-function saveAlerts(){
- localStorage.setItem("cp_alerts",JSON.stringify(alerts));
- renderAlerts();
-}
-
-function addAlert(){
- if(!selectedCoin){
-  document.getElementById("alertStatus").textContent="ابتدا یک ارز انتخاب کن.";
-  return;
- }
- const price=Number(document.getElementById("alertPrice").value);
- if(!(price>0)){
-  document.getElementById("alertStatus").textContent="قیمت معتبر وارد کن.";
-  return;
- }
- alerts.push({
-  id:selectedCoin.id,name:selectedCoin.name,
-  symbol:selectedCoin.symbol,price,
-  direction:document.getElementById("alertDirection").value
- });
- document.getElementById("alertPrice").value="";
- document.getElementById("alertStatus").textContent="هشدار ثبت شد.";
- saveAlerts();
-}
-
-function renderAlerts(){
- const box=document.getElementById("alerts");
- box.innerHTML="";
- alerts.forEach((a,i)=>{
-  const div=document.createElement("div");
-  div.className="alertitem";
-  div.textContent=a.name+" | "+a.symbol.toUpperCase()+" | "+
-   (a.direction==="above"?"بالاتر از ":"پایین‌تر از ")+"$"+a.price+" ";
-  const btn=document.createElement("button");
-  btn.className="danger";
-  btn.textContent="حذف";
-  btn.onclick=()=>{alerts.splice(i,1);saveAlerts();};
-  div.appendChild(btn);
-  box.appendChild(div);
- });
-}
-
-async function enableNotifications(){
- if(!("Notification" in window)){
-  document.getElementById("alertStatus").textContent="مرورگر اعلان را پشتیبانی نمی‌کند.";
-  return;
- }
- const p=await Notification.requestPermission();
- document.getElementById("alertStatus").textContent=
-  p==="granted"?"اعلان‌ها فعال شدند.":"اجازه اعلان داده نشد.";
-}
-
-async function checkAlerts(){
- if(!alerts.length)return;
- try{
-  const ids=[...new Set(alerts.map(a=>a.id))].join(",");
-  const r=await fetch(API+"/simple/price?ids="+ids+"&vs_currencies=usd");
-  if(!r.ok)return;
-  const data=await r.json();
-  let changed=false;
-  alerts=alerts.filter(a=>{
-   const price=data[a.id]?.usd;
-   const hit=price!=null&&(a.direction==="above"?price>=a.price:price<=a.price);
-   if(hit){
-    const message=a.name+" به قیمت هشدار رسید: $"+price;
-    if("Notification" in window&&Notification.permission==="granted"){
-     new Notification("CryptoPoint",{body:message});
-    }else if(document.visibilityState==="visible"){
-     alert(message);
-    }
-    changed=true;
-    return false;
-   }
-   return true;
-  });
-  if(changed)saveAlerts();
- }catch(e){}
-}
-
-renderAlerts();
-loadTopCoins();
-loadSignals();
-setInterval(checkAlerts,60000);
-setInterval(loadSignals,300000);
+// جست‌وجوگر گسترده ارزها و نمودار مستقل
+let allCoinList=[],allCoinSelected=null,allCoinTimer=null,notifyAllowed=false;
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+const faCoinMap={bitcoin:'بیت‌کوین',ethereum:'اتریوم',tether:'تتر',binancecoin:'بایننس کوین',solana:
+ 'سولانا',ripple:'ریپل',dogecoin:'دوج‌کوین',cardano:'کاردانو',litecoin:'لایت‌کوین',tron:'ترون',toncoin:'تون',polkadot:'پولکادات',chainlink:'چین‌لینک','avalanche-2':'آوالانچ','shiba-inu':'شیبا اینو','bitcoin-cash':'بیت‌کوین کش',stellar:'استلار',sui:'سویی',near:'نیر',uniswap:'یونی‌سواپ'};
+async function loadAllCoinList(){const st=$('allCoinStatus');try{const d=await fetchJSON('https://api.coingecko.com/api/v3/coins/list?include_platform=false',14000);allCoinList=d.filter(x=>x.id&&x.name&&x.symbol).map(x=>({...x,symbol:x.symbol.toUpperCase()}));st.textContent='فهرست '+allCoinList.length.toLocaleString('fa-IR')+' ارز دریافت شد.';}catch(e){try{const d=await fetchJSON('https://api.binance.com/api/v3/exchangeInfo',12000);const seen=new Set();allCoinList=d.symbols.filter(x=>x.status==='TRADING'&&x.quoteAsset==='USDT').map(x=>({id:x.baseAsset.toLowerCase(),name:x.baseAsset,symbol:x.baseAsset})).filter(x=>!seen.has(x.symbol)&&seen.add(x.symbol));st.textContent='منبع جایگزین Binance: '+allCoinList.length+' نماد؛ جستجو محدود به بازارهای قابل معامله.';}catch(err){st.textContent='فهرست آنلاین در دسترس نیست؛ بعداً دوباره تلاش کن.';}}}
+function showAllCoinResults(q){const host=$('allCoinResults');if(!q){host.innerHTML='<div class="empty">نام یا نماد ارز را وارد کن.</div>';return;}const n=q.toLowerCase().replace(/[^a-z0-9؀-ۿ]/g,'');const hits=allCoinList.filter(c=>[c.name,c.symbol,c.id,faCoinMap[c.id]||''].some(v=>String(v).toLowerCase().replace(/[^a-z0-9؀-ۿ]/g,'').includes(n))).slice(0,24);if(!hits.length){host.innerHTML='<div class="empty">ارزی پیدا نشد.</div>';return;}host.innerHTML=hits.map((c,i)=>`<button class="coinpick" type="button" data-allcoin="${i}"><span><b>${escapeHTML(faCoinMap[c.id]||faName(c.symbol))} — ${escapeHTML(c.name)}</b><small>${escapeHTML(c.symbol)}</small></span><span>انتخاب ←</span></button>`).join('');host.querySelectorAll('[data-allcoin]').forEach((el,i)=>el.onclick=()=>selectAllCoin(hits[i]));}
+$('allCoinQuery').addEventListener('input',()=>{clearTimeout(allCoinTimer);allCoinTimer=setTimeout(()=>showAllCoinResults($('allCoinQuery').value.trim()),180)});
+async function selectAllCoin(c){allCoinSelected=c;$('allCoinQuery').value=c.name+' ('+c.symbol+')';$('allCoinChartBox').hidden=false;$('allCoinChartTitle').textContent=(faCoinMap[c.id]||c.name)+' — '+c.name+' ('+c.symbol+')';await loadAllCoinChart();}
+async function loadAllCoinChart(){if(!allCoinSelected)return;const days=$('allCoinDays').value;$('allCoinChartStatus').textContent='در حال دریافت نمودار از CoinGecko…';$('allCoinPath').setAttribute('d','');try{const d=await fetchJSON('https://api.coingecko.com/api/v3/coins/'+encodeURIComponent(allCoinSelected.id)+'/market_chart?vs_currency=usd&days='+days,15000);const vals=(d.prices||[]).map(x=>+x[1]).filter(Number.isFinite);if(vals.length<2)throw Error('داده نمودار کافی نیست');const lo=Math.min(...vals),hi=Math.max(...vals),span=hi-lo||1;const pts=vals.map((v,i)=>`${(10+i/(vals.length-1)*880).toFixed(1)},${(220-(v-lo)/span*200).toFixed(1)}`).join(' L ');$('allCoinPath').setAttribute('d','M '+pts);$('allCoinChartStatus').textContent='نمودار '+(days==='1'?'۲۴ ساعت':days+' روز')+' اخیر · قیمت‌ها به دلار';$('allCoinRange').textContent='کمینه: $'+fmt(lo)+'  |  بیشینه: $'+fmt(hi)+'  |  آخرین قیمت داده: $'+fmt(vals.at(-1));}catch(e){$('allCoinChartStatus').textContent='دریافت نمودار ناموفق بود؛ ممکن است محدودیت درخواست API یا اختلال شبکه باشد.';}}
+$('allCoinDays').addEventListener('change',loadAllCoinChart);
+loadAllCoinList();
+// اعلان هشدار خرید
+function updateBuyAlerts(items){const buys=items.filter(x=>x.side==='BUY'||x.side==='LONG');$('buyAlerts').innerHTML=buys.length?buys.map(x=>`<div class="signal"><b>${faName(x.symbol)} (${x.symbol})</b> — امتیاز ${x.score}/100 · قیمت مرجع $${fmt(x.price)}</div>`).join(''):'<div class="empty">در این اسکن هشدار خرید واجد شرایط وجود ندارد.</div>';if(notifyAllowed&&buys.length){buys.slice(0,5).forEach(x=>{try{new Notification('هشدار احتمالی '+x.symbol,{body:'امتیاز '+x.score+' از ۱۰۰؛ قیمت مرجع $'+fmt(x.price)})}catch(e){}})}}
+$('notifyEnable').onclick=async()=>{if(!('Notification'in window)){$('notifyStatus').textContent='مرورگر این قابلیت را پشتیبانی نمی‌کند.';return}const p=await Notification.requestPermission();notifyAllowed=p==='granted';$('notifyStatus').textContent=notifyAllowed?'اعلان‌ها فعال شدند؛ فقط پس از اسکن و یافتن سیگنال احتمالی هشدار می‌آید.':'اجازه اعلان داده نشد.'};
 </script>
 </body>
 </html>
+ن‌های مرورگر: فقط بعد از موافقت کاربر
+$('notifyEnable').onclick=async()=>{if(!('Notification' in window)){$('notifyStatus').textContent='مرورگر این دستگاه از اعلان وب پشتیبانی نمی‌کند.';return;}try{const p=await Notification.requestPermission();notifyAllowed=p==='granted';$('notifyStatus').textContent=notifyAllowed?'اعلان گوشی فعال شد. هنگام باز بودن سایت، هشدارهای خرید نمایش داده می‌شوند.':'اجازه اعلان داده نشد.';}catch(e){$('notifyStatus').textContent='فعال‌سازی اعلان در این مرورگر ممکن نشد.';}};
+function updateBuyAlerts(rows){const buys=(rows||[]).filter(x=>x.side==='BUY'||x.side==='LONG');$('buyAlerts').innerHTML=buys.length?buys.slice(0,12).map(x=>`<article class="signal"><div class="signalhead"><b>${escapeHTML(faName(x.symbol))} — ${escapeHTML(x.symbol)} / USDT</b><span class="tag buy">${x.side==='BUY'?'خرید احتمالی':'لانگ احتمالی'}</span></div><div class="muted">امتیاز ${x.score}/100 · ورود مرجع ${fmt(x.entry)} · حد ضرر ${fmt(x.sl)} · هدف اول ${fmt(x.tp1)}</div></article>`).join(''):'<div class="empty">در این اسکن هشدار خرید یا لانگ واجد شرایط پیدا نشد.</div>';
+ if(notifyAllowed&&buys.length){const top=buys[0];try{new Notification('CryptoPoint · هشدار خرید',{body:top.symbol+' / '+top.side+' · امتیاز '+top.score+'/100 · ورود مرجع '+fmt(top.entry)});}catch(e){}}
+}
+
+</script></body></html>
