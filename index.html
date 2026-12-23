@@ -1,1 +1,294 @@
 
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>CryptoPoint AI Scanner</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--line:#1e3b5c;--text:#eaf3ff;--muted:#91a9c5;--green:#16c784;--red:#ea5968;--yellow:#f4bd50;--blue:#48a7ff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#06101f,#0a1d34 55%,#071426);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:20px max(16px,calc((100% - 1200px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#071426eF;position:sticky;top:0;z-index:4}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#ffb52e,#f28a20);display:grid;place-items:center;color:#071426;font-size:25px;font-weight:bold}
+.brand h1{font-size:20px;margin:0}
+.brand small{color:var(--muted)}
+.status{font-size:12px;color:var(--muted)}
+.status i{display:inline-block;width:8px;height:8px;background:var(--yellow);border-radius:50%;margin-left:7px}
+.wrap{max-width:1200px;margin:22px auto;padding:0 16px}
+.hero{background:linear-gradient(110deg,#102c4a,#0d2038);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.hero h2{margin:0 0 8px;font-size:21px}
+.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.field{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+select,button{font:inherit}
+select{width:100%;background:#091a2d;color:var(--text);border:1px solid #294766;border-radius:8px;padding:10px;outline:none}
+button{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:#061426;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.secondary{background:#183653;color:var(--text);border:1px solid #31516f}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.stat span{font-size:11px;color:var(--muted)}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 10px}
+.section-title h3{margin:0;font-size:16px}
+.table-wrap{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{text-align:right;padding:13px 12px;border-bottom:1px solid #1b3550;font-size:12px;white-space:nowrap}
+th{color:var(--muted);font-weight:normal;background:#0a1b30}
+tr:last-child td{border-bottom:0}
+.symbol{font-weight:bold;font-size:13px}
+.muted{color:var(--muted)}
+.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold}
+.buy,.long{background:#103d34;color:#53e0ad}
+.sell,.short{background:#421f2a;color:#ff8793}
+.wait{background:#44371b;color:#ffd16e}
+.score{font-weight:bold;color:#8dc8ff}
+.notice{margin:15px 0;padding:13px 15px;border-radius:12px;background:#102944;border:1px solid #294766;color:#b9cde3;font-size:12px;line-height:1.9}
+.error{color:#ff9ba5}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:22px}
+.pill{font-size:11px;color:var(--muted)}
+@media(max-width:750px){.controls{grid-template-columns:repeat(2,1fr)}.summary{grid-template-columns:repeat(2,1fr)}header{position:static}.hero h2{font-size:18px}}
+.coin-search{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:16px 0}
+.coin-search-box{display:flex;gap:9px;align-items:center}
+.coin-search-box input{min-width:0;flex:1;background:#091a2d;color:var(--text);border:1px solid #294766;border-radius:9px;padding:13px;font:inherit;outline:none}
+.coin-search-box input:focus{border-color:var(--blue);box-shadow:0 0 0 2px #48a7ff22}
+.coin-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-height:360px;overflow:auto}
+.coin-result{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;background:#0a1b30;border:1px solid #1e3b5c;border-radius:10px;padding:10px;color:var(--text);cursor:pointer}
+.coin-result:hover{border-color:var(--blue);background:#102944}
+.coin-result-main{min-width:0}
+.coin-result-name{font-weight:bold;font-size:13px}
+.coin-result-symbol{color:var(--muted);font-size:11px;margin-right:5px}
+.coin-result-price{font-size:12px;color:#8dc8ff;white-space:nowrap;direction:ltr}
+.coin-search-hint{font-size:11px;color:var(--muted);line-height:1.8;margin:10px 0 0}
+.coin-chart-panel{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#091a2d}
+.coin-chart-panel svg{display:block;width:100%;height:180px;background:linear-gradient(180deg,#102944,#091a2d);border-radius:8px}
+@media(max-width:600px){.coin-search-results{grid-template-columns:1fr}.coin-search-box{align-items:stretch}.coin-search-box button{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="logo">₿</div><div><h1>CryptoPoint <span style="color:#f4bd50">AI</span></h1><small>اسکنر هوشمند بازار ارز دیجیتال</small></div></div>
+<div class="status" id="status"><i></i>در انتظار اتصال به سرور</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<h2>فرصت‌های بازار را قبل از ورود بررسی کن</h2>
+<p>اسکن بازار اسپات و قراردادهای دائمی، تحلیل تکنیکال چندبازه‌ای و محاسبه سطوح ورود، حد ضرر و اهداف. این نسخه فقط سیگنال تحلیلی تولید می‌کند و سفارش واقعی ثبت نمی‌کند.</p>
+</section>
+
+<section class="coin-search" aria-label="جستجوی مستقل ارزها">
+<div class="section-title"><h3>جستجوگر مستقل تمام ارزها</h3><span class="pill" id="coinSearchStatus">در حال آماده‌سازی فهرست ارزها…</span></div>
+<div class="coin-search-box">
+<input id="coinSearchInput" type="search" autocomplete="off" placeholder="نام ارز، نماد یا نام فارسی را وارد کن؛ مثل Bitcoin، BTC، بیت‌کوین…" aria-label="جستجوی ارز دیجیتال">
+<button id="coinSearchClear" class="secondary" type="button">پاک‌کردن</button>
+</div>
+<div id="coinSearchResults" class="coin-search-results"><div class="empty">فهرست کامل ارزها در حال بارگذاری است…</div></div>
+<div id="coinChartPanel" class="coin-chart-panel" hidden>
+<div class="section-title"><h3 id="coinChartTitle">نمودار ارز</h3><span class="pill" id="coinChartStatus">در انتظار انتخاب ارز</span></div>
+<svg id="coinChartSvg" viewBox="0 0 900 220" role="img" aria-label="نمودار قیمت یک روز اخیر" preserveAspectRatio="none"><path id="coinChartLine" d="" fill="none" stroke="#48a7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<p class="coin-search-hint">این بخش مستقل از اسکن سیگنال‌هاست. فهرست از CoinGecko دریافت می‌شود و در صورت اختلال، بازارهای قابل‌دسترسی Binance به‌عنوان فهرست جایگزین استفاده می‌شوند.</p>
+</section>
+
+<section class="controls">
+<div class="field"><label>بازه زمانی</label><select id="timeframe"><option value="5m">۵ دقیقه</option><option value="15m" selected>۱۵ دقیقه</option><option value="30m">۳۰ دقیقه</option><option value="1h">۱ ساعت</option></select></div>
+<div class="field"><label>نوع بازار</label><select id="market"><option value="both">اسپات + اهرمی</option><option value="spot">فقط اسپات</option><option value="swap">فقط اهرمی (Perpetual)</option></select></div>
+<div class="field"><label>صرافی‌ها</label><select id="exchange"><option value="all">همه صرافی‌های فعال در سرور</option><option value="binance">Binance</option><option value="bybit">Bybit</option><option value="okx">OKX</option><option value="kucoin">KuCoin</option><option value="gateio">Gate.io</option><option value="bitget">Bitget</option><option value="kraken">Kraken</option></select></div>
+<div class="field"><label>حداقل قدرت سیگنال</label><select id="minscore"><option value="55">۵۵ از ۱۰۰</option><option value="65" selected>۶۵ از ۱۰۰</option><option value="75">۷۵ از ۱۰۰</option><option value="85">۸۵ از ۱۰۰</option></select></div>
+</section>
+
+<div class="actions">
+<button id="scanBtn" onclick="scan()">شروع اسکن بازار</button>
+<button class="secondary" onclick="toggleAuto()" id="autoBtn">فعال‌کردن اسکن خودکار</button>
+<span class="pill" id="lastScan">هنوز اسکن انجام نشده</span>
+</div>
+
+<section class="summary">
+<div class="stat"><span>فرصت‌های خرید / لانگ</span><strong id="buys" style="color:var(--green)">—</strong></div>
+<div class="stat"><span>فرصت‌های فروش / شورت</span><strong id="sells" style="color:var(--red)">—</strong></div>
+<div class="stat"><span>در انتظار</span><strong id="waits">—</strong></div>
+<div class="stat"><span>بازارهای بررسی‌شده</span><strong id="scanned">—</strong></div>
+</section>
+
+<div class="section-title"><h3>سیگنال‌های برتر</h3><span class="pill" id="resultInfo">نتایج پس از اتصال به سرور نمایش داده می‌شوند</span></div>
+<div class="table-wrap"><table><thead><tr><th>ارز / صرافی</th><th>بازار</th><th>سیگنال</th><th>قیمت ورود</th><th>حد ضرر</th><th>هدف ۱</th><th>هدف ۲</th><th>قدرت</th><th>دلایل</th></tr></thead><tbody id="results"><tr><td colspan="9" class="empty">برای شروع، سرور پایتون را اجرا کن و سپس «شروع اسکن بازار» را بزن.</td></tr></tbody></table></div>
+
+<div class="notice" id="message"><b>راهنمای اتصال:</b> این صفحه به API پایتون پروژه متصل می‌شود. برای تست روی رایانه، آدرس سرور به‌صورت پیش‌فرض <code>http://127.0.0.1:8000</code> است. برای انتشار عمومی باید بک‌اند را روی یک سرویس میزبانی پایتون مستقر کنی و مقدار API_BASE را در کد تغییر دهی.</div>
+<div class="notice"><b>هشدار ریسک:</b> سیگنال‌ها بر اساس RSI، EMA، MACD، ATR و حجم معاملات محاسبه می‌شوند؛ پیش‌بینی قطعی نیستند. ابتدا در حساب آزمایشی بررسی کن. اهرم می‌تواند زیان را چند برابر کند. این برنامه کلید خصوصی یا API معاملاتی نمی‌خواهد و معامله خودکار انجام نمی‌دهد.</div>
+</main>
+<footer>CryptoPoint AI Scanner · تحلیل کمکی، نه توصیه مالی</footer>
+
+<script>
+const API_BASE = 'http://127.0.0.1:8000';
+let autoTimer=null;
+const $=id=>document.getElementById(id);
+
+const COINGECKO_API='https://api.coingecko.com/api/v3';
+let allSearchCoins=[];
+let searchFallback=false;
+let searchTimer=null;
+
+const faCoinNames={bitcoin:'بیت‌کوین',ethereum:'اتریوم',tether:'تتر',binancecoin:'بایننس کوین',solana:'سولانا',ripple:'ریپل',dogecoin:'دوج‌کوین',cardano:'کاردانو',litecoin:'لایت‌کوین',tron:'ترون',toncoin:'تون',polkadot:'پولکادات',chainlink:'چین‌لینک','avalanche-2':'آوالانچ','shiba-inu':'شیبا اینو','bitcoin-cash':'بیت‌کوین کش',stellar:'استلار',sui:'سویی',near:'نیر',uniswap:'یونی‌سواپ'};
+
+function faName(c){return faCoinNames[c.id]||'';}
+
+async function loadSearchCoins(){
+ const status=$('coinSearchStatus');
+ try{
+  const r=await fetch(COINGECKO_API+'/coins/list?include_platform=false',{cache:'force-cache'});
+  if(!r.ok)throw Error('CoinGecko '+r.status);
+  const d=await r.json();
+  allSearchCoins=d.filter(x=>x.id&&x.name&&x.symbol).map(x=>({...x,symbol:String(x.symbol).toUpperCase()}));
+  status.textContent='فهرست '+allSearchCoins.length.toLocaleString('fa-IR')+' ارز بارگذاری شد';
+ }catch(e){
+  searchFallback=true;
+  try{
+   const r=await fetch('https://api.binance.com/api/v3/exchangeInfo',{cache:'no-store'});
+   if(!r.ok)throw Error('Binance '+r.status);
+   const d=await r.json();
+   const seen=new Set();
+   allSearchCoins=d.symbols.filter(x=>x.status==='TRADING'&&x.quoteAsset==='USDT'&&x.isSpotTradingAllowed).map(x=>({id:x.baseAsset.toLowerCase(),name:x.baseAsset,symbol:x.baseAsset.toUpperCase()})).filter(x=>!seen.has(x.symbol)&&seen.add(x.symbol));
+   status.textContent='فهرست جایگزین Binance: '+allSearchCoins.length.toLocaleString('fa-IR')+' نماد';
+  }catch(err){status.textContent='اتصال به منابع فهرست ارزها برقرار نشد؛ دوباره صفحه را بارگذاری کن.';}
+ }
+}
+
+function renderCoinSearch(items){
+ const host=$('coinSearchResults');
+ if(!items.length){host.innerHTML='<div class="empty">ارزی با این عبارت پیدا نشد.</div>';return;}
+ host.innerHTML=items.map((c,i)=>`<button type="button" class="coin-result" data-coin-index="${i}"><span class="coin-result-main"><span class="coin-result-name">${escapeHTML(c.name)}</span><span class="coin-result-symbol">${escapeHTML(c.symbol)}</span>${faName(c)?`<span class="coin-result-symbol">· ${escapeHTML(faName(c))}</span>`:''}</span><span class="coin-result-price" id="coinPrice${i}">قیمت: —</span></button>`).join('');
+ host.querySelectorAll('[data-coin-index]').forEach((el,i)=>el.addEventListener('click',()=>chooseSearchCoin(items[i])));
+ if(!searchFallback)loadSearchPrices(items.slice(0,20));
+}
+
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+
+async function loadSearchPrices(items){
+ try{
+  const ids=items.map(x=>x.id).join(',');
+  const r=await fetch(COINGECKO_API+'/simple/price?ids='+encodeURIComponent(ids)+'&vs_currencies=usd');
+  if(!r.ok)return;
+  const d=await r.json();
+  items.forEach((c,i)=>{const v=d[c.id]?.usd;const el=$('coinPrice'+i);if(el&&v!=null)el.textContent='$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:8});});
+ }catch(e){}
+}
+
+function searchCoins(){
+ const q=$('coinSearchInput').value.trim().toLowerCase();
+ if(!q){$('coinSearchResults').innerHTML='<div class="empty">برای جستجو، نام یا نماد ارز را وارد کن.</div>';return;}
+ const normalized=q.replace(/[^a-z0-9؀-ۿ]/g,'');
+ const hits=allSearchCoins.filter(c=>{
+  const fields=[c.name,c.symbol,c.id,faName(c)].map(v=>String(v||'').toLowerCase().replace(/[^a-z0-9؀-ۿ]/g,''));
+  return fields.some(v=>v.includes(normalized));
+ }).slice(0,20);
+ renderCoinSearch(hits);
+}
+
+async function chooseSearchCoin(c){
+ $('coinSearchInput').value=c.name+' ('+c.symbol+')';
+ $('coinSearchStatus').textContent='ارز انتخاب‌شده: '+c.name+' · '+c.symbol;
+ const panel=$('coinChartPanel');panel.hidden=false;
+ $('coinChartTitle').textContent='نمودار '+c.name+' ('+c.symbol+') · ۲۴ ساعت اخیر';
+ $('coinChartStatus').textContent='در حال دریافت نمودار…';
+ $('coinChartLine').setAttribute('d','');
+ try{
+  const r=await fetch(COINGECKO_API+'/coins/'+encodeURIComponent(c.id)+'/market_chart?vs_currency=usd&days=1');
+  if(!r.ok)throw Error('Chart API '+r.status);
+  const d=await r.json();
+  const vals=(d.prices||[]).map(x=>Number(x[1])).filter(Number.isFinite);
+  if(vals.length<2)throw Error('داده نمودار کافی نیست');
+  const min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*880+10).toFixed(1)},${(200-(v-min)/span*180).toFixed(1)}`).join(' ');
+  $('coinChartLine').setAttribute('d','M '+pts.replace(/ /g,' L '));
+  $('coinChartStatus').textContent='کمینه: $'+min.toLocaleString('en-US',{maximumFractionDigits:8})+' · بیشینه: $'+max.toLocaleString('en-US',{maximumFractionDigits:8});
+ }catch(e){$('coinChartStatus').textContent='دریافت نمودار ممکن نشد؛ محدودیت یا اختلال API را بررسی کن.';}
+}
+
+$('coinSearchInput').addEventListener('input',()=>{
+ clearTimeout(searchTimer);
+ searchTimer=setTimeout(searchCoins,180);
+});
+
+$('coinSearchClear').addEventListener('click',()=>{
+ $('coinSearchInput').value='';
+ $('coinSearchResults').innerHTML='<div class="empty">برای جستجو، نام یا نماد ارز را وارد کن.</div>';
+ $('coinSearchStatus').textContent='جستجو آماده است';
+ $('coinSearchInput').focus();
+});
+
+loadSearchCoins();
+
+function money(n){if(n==null)return '—';return Number(n).toLocaleString('en-US',{maximumFractionDigits:8});}
+
+function signalTag(s){
+ if(s==='BUY')return '<span class="tag buy">خرید</span>';
+ if(s==='LONG')return '<span class="tag long">لانگ</span>';
+ if(s==='SHORT')return '<span class="tag short">شورت</span>';
+ if(s==='SELL')return '<span class="tag sell">فروش</span>';
+ return '<span class="tag wait">انتظار</span>';
+}
+
+async function scan(){
+ const btn=$('scanBtn');
+ btn.disabled=true;
+ btn.textContent='در حال اسکن…';
+ $('status').innerHTML='<i></i>در حال دریافت داده‌های بازار';
+ $('message').classList.remove('error');
+ try{
+  const q=new URLSearchParams({
+   timeframe:$('timeframe').value,
+   market:$('market').value,
+   exchange:$('exchange').value,
+   min_score:$('minscore').value
+  });
+  const r=await fetch(`${API_BASE}/api/scan?${q}`,{cache:'no-store'});
+  if(!r.ok)throw new Error(`خطای سرور: ${r.status}`);
+  const data=await r.json();
+  render(data);
+  $('status').innerHTML='<i style="background:var(--green)"></i>اتصال برقرار است';
+  $('lastScan').textContent='آخرین اسکن: '+new Date().toLocaleTimeString('fa-IR');
+ }catch(e){
+  $('status').innerHTML='<i style="background:var(--red)"></i>اتصال برقرار نیست';
+  $('message').classList.add('error');
+  $('message').innerHTML='<b>خطا در اتصال:</b> '+e.message+' — مطمئن شو سرور پایتون اجراست و آدرس API_BASE درست تنظیم شده است.';
+ }finally{
+  btn.disabled=false;
+  btn.textContent='شروع اسکن بازار';
+ }
+}
+
+function render(d){
+ const rows=d.signals||[];
+ $('buys').textContent=d.summary?.buy_long??0;
+ $('sells').textContent=d.summary?.sell_short??0;
+ $('waits').textContent=d.summary?.wait??0;
+ $('scanned').textContent=d.summary?.scanned??0;
+ $('resultInfo').textContent=`${rows.length} سیگنال واجد شرایط · ${d.exchanges?.join('، ')||'—'}`;
+ if(!rows.length){
+  $('results').innerHTML='<tr><td colspan="9" class="empty">در این اسکن سیگنالی با حداقل امتیاز انتخابی پیدا نشد.</td></tr>';
+  return;
+ }
+ $('results').innerHTML=rows.map(x=>`<tr><td><span class="symbol">${x.symbol}</span><br><span class="muted">${x.exchange}</span></td><td>${x.market==='spot'?'اسپات':'اهرمـی'}</td><td>${signalTag(x.signal)}</td><td>${money(x.entry)}</td><td class="error">${money(x.stop_loss)}</td><td>${money(x.take_profit_1)}</td><td>${money(x.take_profit_2)}</td><td class="score">${x.score}/100</td><td class="muted">${(x.reasons||[]).join('، ')}</td></tr>`).join('');
+}
+
+function toggleAuto(){
+ if(autoTimer){
+  clearInterval(autoTimer);
+  autoTimer=null;
+  $('autoBtn').textContent='فعال‌کردن اسکن خودکار';
+ }else{
+  scan();
+  autoTimer=setInterval(scan,90000);
+  $('autoBtn').textContent='توقف اسکن خودکار';
+ }
+}
+</script>
+</body>
+</html>
+
